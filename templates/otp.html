@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OTP Verification</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style/universel.css' %}">
+</head>
+<body>
+<div class="container-fluid min-vh-100 d-flex p-0">
+  <div class="col-lg-6 d-flex align-items-center justify-content-center bg-white">
+    <div class="w-75">
+      <h3 class="mb-3 text-center fw-bold">Verify OTP</h3>
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      <form method="POST" action="{% url 'otp' %}">
+        {% csrf_token %}
+        {# include hidden email field so the view can locate the user; falls back to session if unavailable #}
+        {% if request.session.otp_email %}
+          <input type="hidden" name="email" value="{{ request.session.otp_email }}">
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label">Enter OTP</label>
+          <input type="text" name="otp" maxlength="6" class="form-control text-center" required>
+        </div>
+        <button class="btn btn-primary w-100 mb-3">Verify</button>
+      </form>
+      <div class="text-center">
+        <small>Back to <a href="{% url 'login' %}">Login</a></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 d-none d-lg-block p-0">
+    <img src="{% static 'images/login_image.jpg' %}" class="img-fluid vh-100 w-100 object-fit-cover" alt="OTP Image">
+  </div>
+</div>
+</body>
+</html>

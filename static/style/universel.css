@@ -1,0 +1,269 @@
+/* ===========================
+   UNIVERSAL AUTHENTICATION STYLE
+   Applies to: login, register, otp, forgot
+   Author: Hamza
+   =========================== */
+
+/* Google Font (optional clean look) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- SPLIT LAYOUT ---------- */
+.container-fluid {
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Left section (form side) */
+.container-fluid .col-lg-6.bg-white {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  position: relative;
+  box-shadow: inset -1px 0 0 #e0e0e0;
+}
+
+/* Right section (image side) */
+.container-fluid .col-lg-6 img {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  filter: brightness(0.9);
+  transition: filter 0.4s ease;
+}
+
+.container-fluid .col-lg-6 img:hover {
+  filter: brightness(1);
+}
+
+/* ---------- FORM CARD ---------- */
+.w-75 {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  max-width: 420px;
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .w-75 {
+    box-shadow: none;
+    border-radius: 0;
+    padding: 1.5rem;
+  }
+}
+
+/* ---------- HEADINGS ---------- */
+h3, h4 {
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 1rem;
+}
+
+.text-center small {
+  color: #555;
+}
+
+/* ---------- INPUTS ---------- */
+.form-control {
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+  box-shadow: none !important;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25);
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 10px 14px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+/* ---------- LINKS ---------- */
+a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* ---------- ALERT MESSAGES ---------- */
+.alert {
+  border-radius: 10px;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+}
+
+/* ---------- CHECKBOX + LABEL ---------- */
+input[type="checkbox"] {
+  accent-color: #007bff;
+  transform: scale(1.2);
+  margin-right: 6px;
+}
+
+/* ---------- RESPONSIVE BEHAVIOR ---------- */
+@media (max-width: 992px) {
+  .container-fluid {
+    flex-direction: column;
+  }
+
+  .container-fluid .col-lg-6.d-none.d-lg-block {
+    display: none !important;
+  }
+
+  .container-fluid .col-lg-6.bg-white {
+    height: 100vh;
+    box-shadow: none;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
+/* ---------- ANIMATIONS ---------- */
+.w-75 {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- FOOTER / SMALL TEXT ---------- */
+small {
+  font-size: 0.9rem;
+}
+
+/* ---------- CUSTOM UTILITIES ---------- */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* ============ UNIVERSAL STYLES ============ */
+body {
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card shadow and layout */
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.login-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Social Login Section */
+.social-card-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.social-card {
+  flex: 1;
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 0.6rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.social-card img {
+  width: 22px;
+  height: 22px;
+}
+
+.social-card:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+}
+
+/* Brand colors */
+.social-card.google:hover {
+  border-color: #db4437;
+}
+.social-card.github:hover {
+  border-color: #333;
+}
+.social-card.facebook:hover {
+  border-color: #1877f2;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .login-card {
+    width: 90% !important;
+  }
+  .social-card-container {
+    flex-direction: column;
+  }
+}
